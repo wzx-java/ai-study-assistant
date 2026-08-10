@@ -6,6 +6,9 @@ import com.wzx.aistudy.ai.dto.DeepSeekRequestDTO;
 import com.wzx.aistudy.ai.vo.DeepSeekResponseVO;
 import com.wzx.aistudy.exception.AiException;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 
@@ -17,6 +20,12 @@ import org.springframework.web.client.RestClient;
  */
 @Component
 public class DeepSeekClient {
+
+
+    private static final Logger log =
+            LoggerFactory.getLogger(
+                    DeepSeekClient.class
+            );
 
 
     private final RestClient restClient;
@@ -43,6 +52,16 @@ public class DeepSeekClient {
      * @return AI返回内容
      */
     public String chat(String prompt) {
+
+
+        long startTime =
+                System.currentTimeMillis();
+
+
+        log.info(
+                "开始调用AI，model={}",
+                aiConfig.getModel()
+        );
 
 
         /*
@@ -117,13 +136,27 @@ public class DeepSeekClient {
 
 
             /*
-             * 4. 返回AI生成内容
+             * 4. 获取AI生成内容
              */
-            return response
-                    .getChoices()
-                    .get(0)
-                    .getMessage()
-                    .getContent();
+            String content =
+                    response
+                            .getChoices()
+                            .get(0)
+                            .getMessage()
+                            .getContent();
+
+
+            log.info(
+                    "AI调用成功，耗时={}ms，contentLength={}",
+                    System.currentTimeMillis() - startTime,
+                    content.length()
+            );
+
+
+            /*
+             * 5. 返回AI生成内容
+             */
+            return content;
 
 
         } catch (AiException e) {
@@ -142,6 +175,13 @@ public class DeepSeekClient {
              * 底层HTTP、网络、JSON解析等异常
              * 统一转换为AI模块异常，同时保留原始异常
              */
+            log.error(
+                    "AI调用失败，耗时={}ms",
+                    System.currentTimeMillis() - startTime,
+                    e
+            );
+
+
             throw new AiException(
                     "AI调用失败",
                     e

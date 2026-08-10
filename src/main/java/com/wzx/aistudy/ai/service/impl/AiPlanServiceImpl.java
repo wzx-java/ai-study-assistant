@@ -11,13 +11,12 @@ import com.wzx.aistudy.ai.service.AiPlanService;
 import com.wzx.aistudy.ai.utils.AiCacheKeyUtils;
 import com.wzx.aistudy.ai.vo.AiGeneratePlanVO;
 import com.wzx.aistudy.ai.vo.AiTaskVO;
-
 import com.wzx.aistudy.dto.StudyPlanDTO;
 import com.wzx.aistudy.dto.StudyTaskDTO;
+import com.wzx.aistudy.ai.validator.AiPlanValidator;
 import com.wzx.aistudy.service.StudyPlanService;
 import com.wzx.aistudy.service.StudyTaskService;
 import com.wzx.aistudy.exception.AiException;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -44,13 +43,18 @@ public class AiPlanServiceImpl
      */
     private final AiPlanCacheService aiPlanCacheService;
 
+    /**
+     * AI计划结果校验器
+     */
+    private final AiPlanValidator aiPlanValidator;
 
     public AiPlanServiceImpl(
             DeepSeekClient deepSeekClient,
             StudyPlanService studyPlanService,
             StudyTaskService studyTaskService,
             ObjectMapper objectMapper,
-            AiPlanCacheService aiPlanCacheService
+            AiPlanCacheService aiPlanCacheService,
+            AiPlanValidator aiPlanValidator
     ) {
 
         this.deepSeekClient = deepSeekClient;
@@ -62,6 +66,8 @@ public class AiPlanServiceImpl
         this.objectMapper = objectMapper;
 
         this.aiPlanCacheService = aiPlanCacheService;
+
+        this.aiPlanValidator = aiPlanValidator;
 
     }
 
@@ -119,9 +125,13 @@ public class AiPlanServiceImpl
                             AiGeneratePlanVO.class
                     );
 
+            /*
+             * 5.校验AI生成结果
+             */
+            aiPlanValidator.validate(result);
 
             /*
-             * 5. 保存Redis缓存
+             * 6. 保存Redis缓存
              */
             aiPlanCacheService.saveCache(
                     key,
