@@ -12,7 +12,9 @@
     <artifactId>ai-study-assistant</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>ai-study-assistant</name>
-    <description>ai-study-assistant</description>
+    <description>
+        AI学习助手后台系统，基于Spring Boot、Redis和DeepSeek实现智能学习计划生成
+    </description>
     <url/>
     <licenses>
         <license/>
