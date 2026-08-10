@@ -1,35 +1,17 @@
 spring:
-  profiles:
-    active: local
-
-  datasource:
-    driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/ai_study?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8
-    username: root
-    password: ${MYSQL_PASSWORD}
-
   jpa:
     hibernate:
       ddl-auto: validate
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
 
   data:
     redis:
-      host: localhost
-      port: 6379
       timeout: 2s
       connect-timeout: 2s
 
 jwt:
-  secret: ${JWT_SECRET}
   expiration: 86400000
 
 ai:
-  enabled: false
-  api-key: ""
   base-url: https://api.deepseek.com
   model: deepseek-chat
 

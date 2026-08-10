@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL}
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+
+  data:
+    redis:
+      host: ${REDIS_HOST}
+      port: ${REDIS_PORT:6379}
+      timeout: 2s
+      connect-timeout: 2s
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+
+jwt:
+  secret: ${JWT_SECRET}
+
+
+ai:
+  enabled: ${AI_ENABLED:true}
+  api-key: ${DEEPSEEK_API_KEY}
