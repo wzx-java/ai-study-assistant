@@ -41,7 +41,8 @@ public class StudyTaskController {
 
 
     @Operation(
-            summary = "创建学习任务"
+            summary = "创建学习任务",
+            description = "创建当前用户的学习任务，并返回任务ID"
     )
     @PostMapping
     public Result<Long> createTask(
@@ -62,7 +63,8 @@ public class StudyTaskController {
 
 
     @Operation(
-            summary = "查询计划下任务"
+            summary = "查询学习计划任务",
+            description = "根据学习计划ID分页查询任务列表，支持任务状态筛选"
     )
     @GetMapping("/plan/{planId}")
     public Result<PageResult<StudyTaskVO>> getTasksByPlanId(
@@ -123,7 +125,8 @@ public class StudyTaskController {
 
 
     @Operation(
-            summary = "修改任务完成状态"
+            summary = "修改任务状态",
+            description = "修改指定任务状态，例如完成、未完成"
     )
     @PutMapping("/{id}/status")
     public Result<Void> updateStatus(
@@ -161,7 +164,8 @@ public class StudyTaskController {
 
 
     @Operation(
-            summary = "删除学习任务"
+            summary = "删除学习任务",
+            description = "删除指定任务，删除前进行资源权限校验"
     )
     @DeleteMapping("/{id}")
     public Result<Void> deleteTask(

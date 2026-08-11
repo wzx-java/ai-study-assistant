@@ -1,0 +1,13 @@
+.idea
+.git
+.env
+
+target/
+*.jar
+
+*.log
+*.tmp
+
+.mvn/wrapper/maven-wrapper.jar
+
+README.md

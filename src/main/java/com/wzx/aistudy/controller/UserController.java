@@ -26,7 +26,8 @@ public class UserController {
     }
 
     @Operation(
-            summary = "用户登录"
+            summary = "用户登录",
+            description = "用户输入用户名和密码，验证通过后返回JWT Token"
     )
     @PostMapping("/login")
     public Result<LoginVO> login(@Valid @RequestBody LoginDTO loginDTO) {
@@ -36,7 +37,8 @@ public class UserController {
     }
 
     @Operation(
-            summary = "获取当前用户信息"
+            summary = "获取当前用户信息",
+            description = "根据JWT Token解析当前登录用户身份并返回用户信息"
     )
     @GetMapping("/info")
     public Result<UserInfoVO> getUserInfo() {
@@ -46,7 +48,8 @@ public class UserController {
     }
 
     @Operation(
-            summary = "用户注册"
+            summary = "用户注册",
+            description = "创建用户账号，密码使用BCrypt进行加密存储"
     )
     @PostMapping("/register")
     public Result<Void> register(

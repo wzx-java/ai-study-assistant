@@ -1,53 +1,64 @@
 package com.wzx.aistudy.vo;
 
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Data;
 
 import java.time.LocalDate;
 
 
 @Data
+@Schema(
+        description = "学习记录返回对象"
+)
 public class StudyRecordVO {
 
 
-    /**
-     * 学习记录ID
-     */
+
+    @Schema(
+            description = "学习记录ID",
+            example = "1"
+    )
     private Long id;
 
 
 
-    /**
-     * 所属学习计划ID
-     */
+    @Schema(
+            description = "所属学习计划ID",
+            example = "13"
+    )
     private Long planId;
 
 
 
-    /**
-     * 所属任务ID
-     */
+    @Schema(
+            description = "所属任务ID",
+            example = "16"
+    )
     private Long taskId;
 
 
 
-    /**
-     * 学习内容
-     */
+    @Schema(
+            description = "学习内容",
+            example = "完成JWT认证模块开发"
+    )
     private String content;
 
 
 
-    /**
-     * 学习时长（分钟）
-     */
+    @Schema(
+            description = "学习时长，单位分钟",
+            example = "120"
+    )
     private Integer duration;
 
 
 
-    /**
-     * 学习日期
-     */
+    @Schema(
+            description = "学习日期",
+            example = "2026-08-11"
+    )
     private LocalDate recordDate;
 
 

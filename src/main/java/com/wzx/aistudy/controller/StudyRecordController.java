@@ -36,7 +36,8 @@ public class StudyRecordController {
 
 
     @Operation(
-            summary = "创建学习记录"
+            summary = "创建学习记录",
+            description = "记录用户学习行为，包括学习内容和学习时长"
     )
     @PostMapping
     public Result<Void> createRecord(
@@ -56,7 +57,8 @@ public class StudyRecordController {
 
 
     @Operation(
-            summary = "查询我的学习记录"
+            summary = "查询我的学习记录",
+            description = "分页查询当前用户所有学习记录"
     )
     @GetMapping("/my")
     public Result<PageResult<StudyRecordVO>> getMyRecords(
@@ -95,7 +97,8 @@ public class StudyRecordController {
 
 
     @Operation(
-            summary = "查询指定学习计划的学习记录"
+            summary = "查询学习计划学习记录",
+            description = "根据学习计划ID查询对应学习记录，并校验用户权限"
     )
     @GetMapping("/plan/{planId}")
     public Result<PageResult<StudyRecordVO>> getRecordsByPlanId(

@@ -31,7 +31,8 @@ public class StudyPlanController {
     }
 
     @Operation(
-            summary = "创建学习计划"
+            summary = "创建学习计划",
+            description = "创建当前用户的学习计划，并返回计划ID"
     )
     @PostMapping
     public Result<Long> createPlan(
@@ -47,7 +48,8 @@ public class StudyPlanController {
     }
 
     @Operation(
-            summary = "查询我的学习计划"
+            summary = "查询我的学习计划",
+            description = "分页查询当前用户创建的学习计划，支持状态筛选"
     )
     @GetMapping("/my")
     public Result<PageResult<StudyPlanVO>> getMyPlans(
@@ -87,7 +89,8 @@ public class StudyPlanController {
     }
 
     @Operation(
-            summary = "修改学习计划"
+            summary = "修改学习计划",
+            description = "修改当前用户所属学习计划信息，包含权限校验"
     )
     @PutMapping("/{id}")
     public Result<Void> updatePlan(
@@ -107,7 +110,8 @@ public class StudyPlanController {
 
     }
     @Operation(
-            summary = "删除学习计划"
+            summary = "删除学习计划",
+            description = "删除当前用户所属学习计划，删除前进行资源权限校验"
     )
     @DeleteMapping("/{id}")
     public Result<Void> deletePlan(

@@ -15,7 +15,6 @@ import org.springframework.web.client.RestClient;
 
 /**
  * AI客户端
- *
  * 负责调用DeepSeek接口
  */
 @Component
@@ -63,7 +62,6 @@ public class DeepSeekClient {
                 aiConfig.getModel()
         );
 
-
         /*
          * 开发模式
          * 未开启真实AI时返回模拟数据
@@ -106,9 +104,7 @@ public class DeepSeekClient {
              */
             DeepSeekResponseVO response =
                     restClient.post()
-                            .uri(
-                                    "/chat/completions"
-                            )
+                            .uri("/chat/completions")
                             .body(request)
                             .retrieve()
                             .body(
@@ -193,13 +189,13 @@ public class DeepSeekClient {
 
 
     /**
-     * 模拟AI返回
-     * 开发环境使用
-     */
-    private String mockResponse() {
+ * 模拟AI返回
+ * 开发环境使用
+ */
+private String mockResponse() {
 
 
-        return """
+    return """
                 {
                   "title":"Java后端30天学习计划",
                   "description":"系统学习Java后端开发技术",
@@ -220,6 +216,6 @@ public class DeepSeekClient {
                 }
                 """;
 
-    }
+}
 
 }
