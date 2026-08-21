@@ -2,9 +2,6 @@
 .git
 .env
 
-target/
-*.jar
-
 *.log
 *.tmp
 
